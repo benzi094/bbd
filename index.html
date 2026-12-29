@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBDGC Partners — Site en construction</title>
+  <meta name="description" content="Le site de BBDGC Partners est en cours de construction. Revenez bientôt." />
+  <meta name="theme-color" content="#0b1424" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1424'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23c9a45c'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1424;
+      --gold: #c9a45c;
+      --gold-soft: rgba(201, 164, 92, 0.18);
+      --text: #eef1f6;
+      --muted: #9aa6bb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(ellipse at 20% 0%, #1a2a48 0%, transparent 55%),
+                  radial-gradient(ellipse at 90% 100%, #1b2337 0%, transparent 50%),
+                  var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb.one { width: 420px; height: 420px; background: #c9a45c; top: -160px; right: -120px; opacity: .12; }
+    .orb.two { width: 360px; height: 360px; background: #2f5fa8; bottom: -140px; left: -100px; opacity: .22; animation-delay: -6s; }
+    @keyframes drift { to { transform: translate(40px, 30px) scale(1.08); } }
+
+    header {
+      position: relative; z-index: 1;
+      padding: 28px clamp(20px, 5vw, 56px);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--gold);
+      display: grid; place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px; color: var(--gold);
+    }
+    .brand { font-weight: 500; letter-spacing: .22em; font-size: 13px; text-transform: uppercase; }
+
+    main {
+      position: relative; z-index: 1;
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 40px 20px 60px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold);
+      font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500;
+      opacity: 0; animation: rise .8s .1s ease-out forwards;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse 1.8s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(201,164,92,.6); }
+      70% { box-shadow: 0 0 0 10px rgba(201,164,92,0); }
+      100% { box-shadow: 0 0 0 0 rgba(201,164,92,0); }
+    }
+    h1 {
+      margin-top: 28px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(44px, 8vw, 96px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      opacity: 0; animation: rise .9s .25s ease-out forwards;
+    }
+    h1 span { color: var(--gold); font-style: italic; }
+    .lead {
+      margin-top: 24px; max-width: 560px;
+      color: var(--muted); font-size: clamp(16px, 2vw, 18px); line-height: 1.7; font-weight: 300;
+      opacity: 0; animation: rise .9s .4s ease-out forwards;
+    }
+    .progress {
+      margin-top: 48px; width: min(420px, 80vw);
+      opacity: 0; animation: rise .9s .55s ease-out forwards;
+    }
+    .bar { height: 2px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+    .bar i {
+      display: block; height: 100%; width: 35%;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: slide 2.4s ease-in-out infinite;
+    }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+    .progress p { margin-top: 14px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    footer {
+      position: relative; z-index: 1;
+      padding: 24px clamp(20px, 5vw, 56px);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 13px; color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge, h1, .lead, .progress { animation: none; opacity: 1; }
+      .orb, .dot, .bar i { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one" aria-hidden="true"></div>
+  <div class="orb two" aria-hidden="true"></div>
+
+  <header>
+    <div class="mark" aria-hidden="true">B</div>
+    <div class="brand">BBDGC Partners</div>
+  </header>
+
+  <main>
+    <div class="badge"><span class="dot"></span>Site en construction</div>
+    <h1>Quelque chose<br /><span>se prépare.</span></h1>
+    <p class="lead">
+      Notre nouveau site est en cours de construction.
+      Nous travaillons à vous offrir une expérience à la hauteur de nos ambitions.
+      Merci de votre patience — revenez très bientôt.
+    </p>
+    <div class="progress" role="status" aria-label="Construction en cours">
+      <div class="bar"><i></i></div>
+      <p>Lancement prochainement</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> BBDGC Partners. Tous droits réservés.</span>
+    <span>bbdgcpartners</span>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
