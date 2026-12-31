@@ -104,6 +104,19 @@
     @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
     .progress p { margin-top: 14px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 
+    .contact {
+      margin-top: 40px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px;
+      font-style: normal; font-size: 16px;
+      opacity: 0; animation: rise .9s .7s ease-out forwards;
+    }
+    .contact a {
+      padding: 10px 0; color: var(--text); text-decoration: none; white-space: nowrap;
+      border-bottom: 1px solid var(--gold); transition: color .2s;
+    }
+    .contact a:hover { color: var(--gold); }
+    .contact a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
     footer {
@@ -115,7 +128,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .badge, h1, .lead, .progress { animation: none; opacity: 1; }
+      .badge, h1, .lead, .progress, .contact { animation: none; opacity: 1; }
       .orb, .dot, .bar i { animation: none; }
     }
   </style>
@@ -140,6 +153,10 @@
       <div class="bar"><i></i></div>
       <p>Lancement prochainement</p>
     </div>
+    <address class="contact">
+      <a href="tel:+224612897260">+224 612 89 72 60</a>
+      <a href="mailto:contact@bbdgcpartners.com">contact@bbdgcpartners.com</a>
+    </address>
   </main>
 
   <footer>
