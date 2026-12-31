@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BBDGC Partners — Site en construction</title>
-  <meta name="description" content="Le site de BBDGC Partners est en cours de construction. Revenez bientôt." />
+  <title>BBD Global Consulting &amp; Partners (BBDGCP) — Site en construction</title>
+  <meta name="description" content="Le site de BBD Global Consulting &amp; Partners (BBDGCP) est en cours de construction. Revenez bientôt." />
   <meta name="theme-color" content="#0b1424" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1424'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23c9a45c'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,14 +54,7 @@
       padding: 28px clamp(20px, 5vw, 56px);
       display: flex; align-items: center; gap: 12px;
     }
-    .mark {
-      width: 40px; height: 40px; border-radius: 10px;
-      border: 1px solid var(--gold);
-      display: grid; place-items: center;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 22px; color: var(--gold);
-    }
-    .brand { font-weight: 500; letter-spacing: .22em; font-size: 13px; text-transform: uppercase; }
+    .brand { font-weight: 500; letter-spacing: .22em; font-size: 13px; line-height: 1.6; text-transform: uppercase; }
 
     main {
       position: relative; z-index: 1;
@@ -69,6 +62,12 @@
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       text-align: center;
       padding: 40px 20px 60px;
+    }
+    .logo {
+      display: block; width: min(400px, 78vw); height: auto;
+      margin-bottom: 36px; padding: 18px 22px;
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 0 0 1px var(--gold), 0 24px 60px rgba(0,0,0,.35);
     }
     .badge {
       display: inline-flex; align-items: center; gap: 10px;
@@ -132,11 +131,11 @@
   <div class="orb two" aria-hidden="true"></div>
 
   <header>
-    <div class="mark" aria-hidden="true">B</div>
-    <div class="brand">BBDGC Partners</div>
+    <div class="brand">BBD Global Consulting &amp; Partners (BBDGCP)</div>
   </header>
 
   <main>
+    <img class="logo" src="logo-bbdgcp.webp" width="960" height="631" alt="Logo BBD Global Consulting &amp; Partners (BBDGCP)" fetchpriority="high" />
     <div class="badge"><span class="dot"></span>Site en construction</div>
     <h1>Quelque chose<br /><span>se prépare.</span></h1>
     <p class="lead">
@@ -151,8 +150,8 @@
   </main>
 
   <footer>
-    <span>© <span id="year">2026</span> BBDGC Partners. Tous droits réservés.</span>
-    <span>bbdgcpartners</span>
+    <span>© <span id="year">2026</span> BBD Global Consulting &amp; Partners (BBDGCP). Tous droits réservés.</span>
+    <span>BBDGCP</span>
   </footer>
 
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
